@@ -8,16 +8,18 @@ import java.sql.Statement;
 public class JdbcCon {
 
 	public static void main(String[] args) throws SQLException {
-		String url="jdbc:postgres://localhost/test";
+		String url="jdbc:postgresql://localhost:5432/test";
+
 		Connection con=null;
 		
 		int rollno=2;
 		String name="Jane";
 		int age=22;
-		String sql="insert into student(rollno,name,age)"+"values("+rollno+",'"+name+"',"+age+")";
+//		String sql="insert into student(rollno,name,age)"+"values("+rollno+",'"+name+"',"+age+")";
+		String sql="insert into student(rollno,name,age)"+"values(1,'Suvi',25)";
 		
 		try {
-			con=DriverManager.getConnection(url,"postgres","postgres");
+			con=DriverManager.getConnection(url,"postgres","password");
 			Statement st=con.createStatement();
 			int m=st.executeUpdate(sql);
 			if(m==1) {
